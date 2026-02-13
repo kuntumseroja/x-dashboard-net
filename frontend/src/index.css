@@ -1,0 +1,382 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+        "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
+        sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+    font-family:
+        source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+
+@layer base {
+    :root {
+        /* BRI Corporate Blue Color Palette - Navy/Corporate Banking Theme */
+        --background: 220 30% 98%;
+        --foreground: 222 47% 11%;
+        
+        --card: 0 0% 100%;
+        --card-foreground: 222 47% 11%;
+        
+        --popover: 0 0% 100%;
+        --popover-foreground: 222 47% 11%;
+        
+        /* Primary Navy Blue */
+        --primary: 217 91% 32%;
+        --primary-foreground: 0 0% 100%;
+        --primary-light: 217 85% 45%;
+        --primary-dark: 217 91% 22%;
+        
+        /* Secondary - Light Blue Accent */
+        --secondary: 210 40% 96%;
+        --secondary-foreground: 217 91% 32%;
+        
+        /* Muted States */
+        --muted: 220 14% 96%;
+        --muted-foreground: 220 9% 46%;
+        
+        /* Accent - Teal for highlights */
+        --accent: 187 72% 42%;
+        --accent-foreground: 0 0% 100%;
+        
+        /* State Colors */
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 0 0% 100%;
+        --success: 142 71% 45%;
+        --success-foreground: 0 0% 100%;
+        --warning: 38 92% 50%;
+        --warning-foreground: 0 0% 100%;
+        
+        /* Borders & Inputs */
+        --border: 220 13% 91%;
+        --input: 220 13% 91%;
+        --ring: 217 91% 32%;
+        
+        /* Chart Colors - Analytics Palette */
+        --chart-1: 217 91% 32%;
+        --chart-2: 187 72% 42%;
+        --chart-3: 142 71% 45%;
+        --chart-4: 38 92% 50%;
+        --chart-5: 280 65% 60%;
+        --chart-6: 340 75% 55%;
+        
+        /* Use Case Specific Colors */
+        --agriculture: 142 71% 45%;
+        --oil-gas: 217 91% 32%;
+        --tourism: 280 65% 60%;
+        --healthcare: 340 75% 55%;
+        --reports: 38 92% 50%;
+        
+        /* Radius */
+        --radius: 0.75rem;
+        
+        /* Shadows */
+        --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        --shadow-glow: 0 0 20px hsl(217 91% 32% / 0.15);
+        
+        /* Transitions */
+        --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+        --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+        --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .dark {
+        --background: 222 47% 8%;
+        --foreground: 210 40% 98%;
+        
+        --card: 222 47% 11%;
+        --card-foreground: 210 40% 98%;
+        
+        --popover: 222 47% 11%;
+        --popover-foreground: 210 40% 98%;
+        
+        --primary: 217 85% 55%;
+        --primary-foreground: 222 47% 8%;
+        --primary-light: 217 85% 65%;
+        --primary-dark: 217 91% 45%;
+        
+        --secondary: 217 32% 17%;
+        --secondary-foreground: 210 40% 98%;
+        
+        --muted: 217 32% 17%;
+        --muted-foreground: 217 20% 65%;
+        
+        --accent: 187 72% 50%;
+        --accent-foreground: 222 47% 8%;
+        
+        --destructive: 0 62% 50%;
+        --destructive-foreground: 0 0% 100%;
+        --success: 142 71% 50%;
+        --success-foreground: 0 0% 100%;
+        --warning: 38 92% 55%;
+        --warning-foreground: 0 0% 100%;
+        
+        --border: 217 32% 20%;
+        --input: 217 32% 20%;
+        --ring: 217 85% 55%;
+        
+        --chart-1: 217 85% 55%;
+        --chart-2: 187 72% 50%;
+        --chart-3: 142 71% 50%;
+        --chart-4: 38 92% 55%;
+        --chart-5: 280 65% 65%;
+        --chart-6: 340 75% 60%;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+@layer base {
+    [data-debug-wrapper="true"] {
+        display: contents !important;
+    }
+
+    [data-debug-wrapper="true"] > * {
+        margin-left: inherit;
+        margin-right: inherit;
+        margin-top: inherit;
+        margin-bottom: inherit;
+        padding-left: inherit;
+        padding-right: inherit;
+        padding-top: inherit;
+        padding-bottom: inherit;
+        column-gap: inherit;
+        row-gap: inherit;
+        gap: inherit;
+        border-left-width: inherit;
+        border-right-width: inherit;
+        border-top-width: inherit;
+        border-bottom-width: inherit;
+        border-left-style: inherit;
+        border-right-style: inherit;
+        border-top-style: inherit;
+        border-bottom-style: inherit;
+        border-left-color: inherit;
+        border-right-color: inherit;
+        border-top-color: inherit;
+        border-bottom-color: inherit;
+    }
+}
+
+/* Custom Gradient Classes */
+@layer utilities {
+    .gradient-primary {
+        background: linear-gradient(135deg, hsl(217 91% 32%) 0%, hsl(217 85% 45%) 100%);
+    }
+    
+    .gradient-primary-dark {
+        background: linear-gradient(135deg, hsl(217 91% 22%) 0%, hsl(217 91% 32%) 100%);
+    }
+    
+    .gradient-accent {
+        background: linear-gradient(135deg, hsl(187 72% 42%) 0%, hsl(217 91% 32%) 100%);
+    }
+    
+    .gradient-hero {
+        background: linear-gradient(135deg, hsl(222 47% 11%) 0%, hsl(217 91% 22%) 50%, hsl(217 91% 32%) 100%);
+    }
+    
+    .gradient-card {
+        background: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(220 30% 98%) 100%);
+    }
+    
+    .gradient-sidebar {
+        background: linear-gradient(180deg, hsl(217 91% 22%) 0%, hsl(222 47% 11%) 100%);
+    }
+    
+    .text-gradient-primary {
+        background: linear-gradient(135deg, hsl(217 91% 32%) 0%, hsl(187 72% 42%) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    
+    .glass-effect {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
+    
+    .glass-effect-dark {
+        background: rgba(30, 41, 59, 0.85);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
+    
+    .shadow-glow {
+        box-shadow: var(--shadow-glow);
+    }
+    
+    .animate-float {
+        animation: float 6s ease-in-out infinite;
+    }
+    
+    .animate-pulse-slow {
+        animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    
+    .animate-slide-up {
+        animation: slideUp 0.5s ease-out forwards;
+    }
+    
+    .animate-fade-in {
+        animation: fadeIn 0.5s ease-out forwards;
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Leaflet Map Customizations */
+.leaflet-container {
+    font-family: 'Inter', sans-serif;
+    border-radius: var(--radius);
+}
+
+.leaflet-popup-content-wrapper {
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+}
+
+.leaflet-popup-content {
+    margin: 12px 16px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.3);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* Dashboard Grid Layout */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1.5rem;
+}
+
+/* KPI Card Hover Effect */
+.kpi-card {
+    transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Map Marker Animations */
+.marker-pulse {
+    animation: markerPulse 2s ease-in-out infinite;
+}
+
+@keyframes markerPulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.2);
+        opacity: 0.7;
+    }
+}
+
+/* Use Case Card Styling */
+.use-case-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.use-case-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: hsl(var(--primary));
+    transition: width var(--transition-normal);
+}
+
+.use-case-card:hover::before {
+    width: 6px;
+}
+
+.use-case-card.agriculture::before {
+    background: hsl(var(--agriculture));
+}
+
+.use-case-card.oil-gas::before {
+    background: hsl(var(--oil-gas));
+}
+
+.use-case-card.tourism::before {
+    background: hsl(var(--tourism));
+}
+
+.use-case-card.healthcare::before {
+    background: hsl(var(--healthcare));
+}
+
+.use-case-card.reports::before {
+    background: hsl(var(--reports));
+}
